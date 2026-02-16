@@ -1,0 +1,1097 @@
+ /* --- STYLE CSS --- */
+ :root {
+     --purple: #a800ff;
+     --dark-bg: #0b0b0b;
+ }
+
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+     font-family: sans-serif;
+ }
+
+ .thiamine {
+     background-color: var(--dark-bg);
+     color: white;
+     min-height: 100vh;
+ }
+
+ /* Menu scool (Fixe) */
+ .scool {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     padding: 20px 5%;
+     z-index: 1000;
+     background: rgba(11, 11, 11, 0.9);
+ }
+
+ .logo-container {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     text-decoration: none;
+     color: white;
+     font-weight: bold;
+     font-size: 1.2rem;
+ }
+
+ .logo-icon {
+     width: 18px;
+     height: 18px;
+     border: 2px solid white;
+     border-radius: 50%;
+     position: relative;
+ }
+
+ .logo-icon::after {
+     content: '';
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     transform: translate(-50%, -50%);
+     width: 4px;
+     height: 4px;
+     background: white;
+     border-radius: 50%;
+ }
+
+ nav {
+     display: flex;
+     align-items: center;
+     gap: 20px;
+ }
+
+ nav a {
+     text-decoration: none;
+     color: white;
+     font-size: 14px;
+     transition: 0.3s;
+ }
+
+ /* HOVERS FIDÈLES */
+ .faq-link:hover {
+     color: var(--purple);
+ }
+
+ .connexion-link:hover,
+ .panier-link:hover {
+     background: rgba(0, 0, 0, 0.8);
+     padding: 5px 10px;
+     border-radius: 4px;
+ }
+
+ /* Classe BEAU (Bouton) */
+ .beau {
+     background-color: var(--purple);
+     padding: 10px 20px;
+     border-radius: 20px;
+     font-weight: bold;
+     display: inline-block;
+     text-decoration: none;
+     color: white;
+ }
+
+ .beau:hover {
+     background-color: white !important;
+     color: black !important;
+     box-shadow: 0 0 20px var(--purple);
+ }
+
+ /* Section VILAIN */
+ .vilain {
+     padding-top: 100px;
+     height: 100vh;
+     display: flex;
+     align-items: center;
+     justify-content: space-around;
+     background: radial-gradient(circle at 80% 50%, #2a004d 0%, #0b0b0b 60%);
+     background-image: url('images/2.avif');
+ }
+
+ .text-content {
+     max-width: 500px;
+     padding-left: 5%;
+ }
+
+ h1 {
+     font-size: 4rem;
+     margin: 10px 0;
+ }
+
+ .subtitle {
+     color: #fff;
+     font-size: 1.1rem;
+ }
+
+ .description {
+     margin-bottom: 30px;
+     color: #fff;
+ }
+
+ .image-container img {
+     max-width: 400px;
+     filter: drop-shadow(0 0 30px rgba(168, 0, 255, 0.3));
+     font-size: 5rem;
+ }
+
+ @media (max-width: 768px) {
+     .vilain {
+         flex-direction: column;
+         text-align: center;
+     }
+
+     .text-content {
+         padding: 0;
+     }
+
+     h1 {
+         font-size: 2.5rem;
+     }
+
+     .image-container img {
+         max-width: 300px;
+     }
+ }
+
+
+
+
+ /* Reset de base */
+
+ .charle {
+     position: relative;
+     display: grid;
+     grid-template-columns: 75% 25%;
+     /* Ratio image fille / fond violet */
+     height: 100vh;
+     width: 100%;
+     overflow: hidden;
+
+ }
+
+ /* Image de la fille */
+ .jeannes {
+     background: url('images/c837a6_3c564e356753491e926b27f1d5c8b7dd~mv2.avif') center/cover no-repeat;
+     display: flex;
+     align-items: center;
+     padding-left: 10%;
+     position: relative;
+ }
+
+ /* Texte à gauche */
+ .ablawa {
+     max-width: 500px;
+     color: white;
+     z-index: 2;
+     font-family: sans-serif;
+ }
+
+ .jeanette {
+     width: 40px;
+     margin-bottom: 10px;
+ }
+
+ .ablawa h1 {
+     font-size: 3rem;
+     line-height: 1.1;
+     margin-bottom: 20px;
+ }
+
+ /* Image Téléphone + Montre à cheval sur les deux sections */
+ .rigobert {
+     position: absolute;
+     left: 75%;
+     /* Aligné sur la coupure des colonnes */
+     top: 50%;
+     transform: translate(-50%, -50%);
+     /* Centrage parfait sur la ligne */
+     z-index: 5;
+     width: 300px;
+     /* À ajuster selon votre image */
+ }
+
+ .rigobert img {
+     width: 100%;
+     height: auto;
+ }
+
+ /* Section violette à droite */
+ .cote-violet {
+     background: linear-gradient(180deg, #3d1052 0%, #000000 100%);
+ }
+
+ /* --- EFFET DE LUMIÈRE NOIRE AU SCROLL --- */
+ .noir-overlay {
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background: rgba(0, 0, 0, 0.8);
+     opacity: 0;
+     pointer-events: none;
+     transition: opacity 0.5s ease;
+     z-index: 10;
+ }
+
+ /* Animation déclenchée quand on scroll (nécessite un peu de JS ou une section parente) */
+ /* Si vous utilisez un plugin de scroll, vous pouvez animer l'opacité de .noir-overlay */
+
+ /* --- RESPONSIVITÉ --- */
+ @media (max-width: 1024px) {
+     .charle {
+         grid-template-columns: 100%;
+         /* Empiler en mobile */
+         height: auto;
+     }
+
+     .rigobert {
+         position: relative;
+         left: 50%;
+         transform: translate(-50%, 0);
+         margin: 50px 0;
+     }
+
+     .cote-violet {
+         display: none;
+         /* On cache le côté violet sur petit écran ou on le met en fond */
+     }
+ }
+
+
+ /* Reset rapide */
+
+ .charl {
+     display: flex;
+     min-height: 100vh;
+     background-color: #1a1a1a;
+     /* Couleur de fond sombre globale */
+     overflow: hidden;
+     position: relative;
+ }
+
+ /* Bordure Bleuviolet à gauche */
+ .jeanne {
+     flex: 0 0 25%;
+     /* Prend 25% de la largeur */
+     background: linear-gradient(180deg, #2a0a4d 0%, #000000 100%);
+     position: relative;
+     border-right: 1px solid rgba(255, 255, 255, 0.1);
+ }
+
+ /* Section de droite (Fond gris foncé) */
+ .ablaw {
+     flex: 0 0 75%;
+     background-color: #222222;
+     /* Gris légèrement plus clair que le noir */
+     display: flex;
+     align-items: center;
+     padding-left: 15%;
+     /* Espace pour laisser la montre dépasser */
+ }
+
+ /* L'image de la montre à cheval sur les deux bordures */
+ .rigober {
+     position: absolute;
+     right: -150px;
+     /* Pousse la montre vers la droite pour chevaucher la bordure */
+     top: 50%;
+     transform: translateY(-50%);
+     width: 350px;
+     /* Ajustez selon la taille de votre image */
+     z-index: 10;
+     filter: drop-shadow(20px 10px 30px rgba(0, 0, 0, 0.5));
+ }
+
+ /* Style du texte et de l'icône */
+ .contenu-texte {
+     max-width: 500px;
+     color: white;
+     font-family: 'Arial', sans-serif;
+ }
+
+ .header-icon {
+     display: flex;
+     align-items: center;
+     gap: 15px;
+     margin-bottom: 30px;
+ }
+
+ .jeanet {
+     width: 45px;
+     height: 45px;
+     background: #111;
+     padding: 10px;
+     border-radius: 50%;
+     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+ }
+
+ .header-icon span {
+     font-size: 0.8rem;
+     letter-spacing: 2px;
+     font-weight: bold;
+ }
+
+ .contenu-texte h1 {
+     font-size: 3.5rem;
+     line-height: 1.1;
+     margin-bottom: 20px;
+ }
+
+ .contenu-texte p {
+     color: #ccc;
+     line-height: 1.6;
+ }
+
+ /* --- RESPONSIVITÉ --- */
+ @media (max-width: 1024px) {
+     .charl {
+         flex-direction: column;
+     }
+
+     .jeanne {
+         flex: 0 0 300px;
+         width: 100%;
+         border-right: none;
+         border-bottom: 2px solid #333;
+     }
+
+     .ablaw {
+         padding: 50px 20px;
+         flex: 1;
+     }
+
+     .rigober {
+         right: 50%;
+         top: 100%;
+         transform: translate(50%, -50%);
+         /* Centré au milieu de la cassure */
+         width: 250px;
+     }
+ }
+
+
+ body {
+     margin: 0;
+     background-color: #111;
+     /* Noir comme sur l'image */
+     font-family: 'Segoe UI', sans-serif;
+     color: white;
+     overflow-x: hidden;
+ }
+
+ .style-section {
+     position: relative;
+     min-height: 100vh;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     padding: 80px 20px;
+     overflow: hidden;
+ }
+
+ .line-container {
+     position: absolute;
+     top: 50%;
+     /* Centre verticalement par défaut */
+     left: 0;
+     width: 100%;
+     z-index: 1;
+     pointer-events: none;
+     transform: translateY(-50%);
+     /* Centrage précis */
+ }
+
+ #scroll-line {
+     width: 110%;
+     /* Légèrement plus large pour éviter les bords */
+     height: 500px;
+     margin-left: -5%;
+     will-change: transform;
+ }
+
+ .container {
+     position: relative;
+     z-index: 2;
+     /* Passe au-dessus du trait */
+     text-align: center;
+     max-width: 900px;
+ }
+
+ h2 {
+     font-size: 2.5rem;
+     margin: 20px 0;
+     font-weight: 400;
+ }
+
+ .description {
+     font-size: 0.9rem;
+     line-height: 1.6;
+     max-width: 600px;
+     margin: 0 auto 50px auto;
+     color: #ccc;
+ }
+
+ .watches-img {
+     max-width: 100%;
+     height: auto;
+     display: block;
+     margin: 0 auto;
+ }
+
+ .style-section {
+     position: relative;
+     background-color: #121212;
+     min-height: 100vh;
+     overflow: hidden;
+     /* Cache le trait quand il monte trop haut */
+     display: flex;
+     align-items: center;
+     justify-content: center;
+ }
+
+ .line-wrap {
+     position: absolute;
+     top: 50%;
+     /* Position de départ au milieu */
+     left: 0;
+     width: 100%;
+     z-index: 1;
+ }
+
+ #parallax-line {
+     width: 100%;
+     height: auto;
+     display: block;
+     will-change: transform;
+     /* Fluidité maximale */
+ }
+
+ .container {
+     position: relative;
+     z-index: 2;
+     /* Pour rester devant le trait */
+     text-align: center;
+     color: white;
+     max-width: 1000px;
+     padding: 40px;
+ }
+
+ .watches-img {
+     max-width: 100%;
+     height: auto;
+     margin-top: 30px;
+ }
+
+
+ .fitness-section {
+     position: relative;
+     background-color: #000;
+     /* Fond noir profond */
+     min-height: 120vh;
+     /* Un peu plus haut pour le scroll */
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     overflow: hidden;
+     /* Pour masquer le trait quand il sort de la section */
+     color: white;
+     text-align: center;
+ }
+
+ /* Conteneur du trait */
+ .parallax-container {
+     position: absolute;
+     top: 50%;
+     left: 0;
+     width: 100%;
+     z-index: 1;
+     /* Couche basse */
+     pointer-events: none;
+     /* Le trait ne gêne pas le clic */
+ }
+
+ #trait-bleu {
+     width: 110%;
+     /* Légèrement plus large pour éviter les bords */
+     margin-left: -5%;
+     will-change: transform;
+ }
+
+ /* Conteneur des montres et textes */
+ .content-wrapper {
+     position: relative;
+     z-index: 2;
+     /* Couche haute (Passe DEVANT le trait) */
+     max-width: 900px;
+     padding: 20px;
+ }
+
+ .main-watches {
+     background-image: url('images/c837a6_f9e52562144944449741488bfd2681f4~mv2.avif');
+     max-width: 100%;
+     height: auto;
+     display: block;
+     margin: 40px auto 0;
+     /* Optionnel : légère ombre pour décoller les montres du trait */
+     filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+ }
+
+ .eye-icon {
+     width: 40px;
+     margin-bottom: 15px;
+ }
+
+ h1 {
+     font-size: 2.5rem;
+     margin-bottom: 20px;
+ }
+
+ p {
+     font-size: 0.9rem;
+     color: #ccc;
+     max-width: 600px;
+     margin: 0 auto;
+ }
+
+ /* Responsivité */
+ @media (max-width: 768px) {
+     h2 {
+         font-size: 1.8rem;
+     }
+
+     .line-container {
+         top: 60%;
+     }
+ }
+
+
+ /* "math" est la section principale (le conteneur) */
+ .math {
+     position: relative;
+     height: 100vh;
+     /* Prend toute la hauteur de l'écran */
+     width: 100%;
+     display: flex;
+     align-items: center;
+     color: white;
+
+     /* CONFIGURATION DE L'IMAGE */
+     /* Remplacez 'votre-image-homme.jpg' par le nom exact de votre fichier */
+     background-image: linear-gradient(to right, rgba(0, 0, 0, 0.7), transparent),
+         url('images/c837a6_3d70bc85a2f34c90b13d2b57fa942a1b~mv2.avif');
+
+     background-size: cover;
+     /* L'image couvre tout l'espace */
+     background-position: center;
+     /* L'image est centrée */
+     background-repeat: no-repeat;
+     background-attachment: fixed;
+     /* L'effet de défilement que vous avez demandé */
+ }
+
+ /* "fran" est le bloc de texte */
+ .fran {
+     margin-left: 10%;
+     max-width: 500px;
+     z-index: 2;
+ }
+
+ /* "geo" est la ligne de l'icône */
+ .geo {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     margin-bottom: 20px;
+     font-size: 14px;
+     letter-spacing: 2px;
+ }
+
+ /* "maps" est l'icône elle-même */
+ .maps {
+     width: 35px;
+     height: 35px;
+     object-fit: contain;
+ }
+
+ /* "svt" est le titre principal */
+ .svt {
+     font-size: clamp(2rem, 5vw, 4rem);
+     /* S'adapte à la taille de l'écran */
+     line-height: 1.2;
+     margin-bottom: 20px;
+ }
+
+ /* RESPONSIVITÉ MOBILE */
+ @media (max-width: 768px) {
+     .math {
+         background-attachment: scroll;
+         /* Le mode 'fixed' est souvent bloqué sur mobile */
+     }
+
+     .fran {
+         margin-left: 5%;
+         padding-right: 5%;
+     }
+ }
+
+
+ .herve {
+     background-color: #0a0a0a;
+     color: white;
+     min-height: 100vh;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     font-family: 'Segoe UI', sans-serif;
+     overflow: hidden;
+     padding: 40px 0;
+ }
+
+ .narcisse {
+     font-size: 28px;
+     margin-bottom: 20px;
+     font-weight: 400;
+ }
+
+ .stephane {
+     position: relative;
+     width: 100%;
+     max-width: 1200px;
+     height: 600px;
+     /* Espace pour positionner les éléments */
+     display: flex;
+     align-items: center;
+     justify-content: center;
+ }
+
+ /* Style de base des cartes */
+ .pc.travaille {
+     position: absolute;
+     background: rgba(255, 255, 255, 0.05);
+     border: 1px solid rgba(255, 255, 255, 0.1);
+     padding: 15px;
+     border-radius: 12px;
+     display: flex;
+     gap: 15px;
+     width: 280px;
+     opacity: 0;
+     /* Caché au début */
+     transition: all 0.5s ease-out;
+     /* Animation rapide */
+ }
+
+ /* --- POSITIONS FINALES (Comme sur la photo) --- */
+ #top-left {
+     top: 15%;
+     left: 5%;
+ }
+
+ #bottom-left {
+     bottom: 15%;
+     left: 8%;
+ }
+
+ #top-right {
+     top: 10%;
+     right: 5%;
+ }
+
+ #bottom-right {
+     bottom: 20%;
+     right: 8%;
+ }
+
+ /* --- ÉTATS DE DÉPART (Pour l'effet de regroupement) --- */
+ /* On les écarte du centre */
+ #top-left.hidden {
+     transform: translateX(-300px);
+ }
+
+ #bottom-left.hidden {
+     transform: translateX(-300px);
+ }
+
+ #top-right.hidden {
+     transform: translateX(300px);
+ }
+
+ #bottom-right.hidden {
+     transform: translateX(300px);
+ }
+
+ /* ÉTAT ACTIF (Quand on scrolle) */
+ .pc.travaille.active {
+     opacity: 1;
+     transform: translateX(0) !important;
+ }
+
+ /* La Montre */
+ .watch-area {
+     position: relative;
+     z-index: 2;
+ }
+
+ .montre-img {
+     height: 450px;
+     filter: drop-shadow(0 0 15px black);
+ }
+
+ .halo-violet {
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     transform: translate(-50%, -50%);
+     width: 400px;
+     height: 400px;
+     background: radial-gradient(circle, rgba(147, 51, 234, 0.5) 0%, transparent 70%);
+     z-index: -1;
+ }
+
+ .btn-acheter {
+     margin-top: 30px;
+     background: linear-gradient(90deg, #a855f7, #ec4899);
+     border: none;
+     color: white;
+     padding: 12px 45px;
+     border-radius: 25px;
+     font-size: 14px;
+     cursor: pointer;
+ }
+
+ /* Responsivité simplifiée */
+ @media (max-width: 1000px) {
+     .stephane {
+         height: auto;
+         flex-direction: column;
+         gap: 20px;
+     }
+
+     .pc.travaille {
+         position: relative;
+         left: 0 !important;
+         right: 0 !important;
+         top: 0 !important;
+         bottom: 0 !important;
+         width: 90%;
+     }
+ }
+
+
+ /* Container principal */
+ .belle {
+     display: flex;
+     gap: 20px;
+     padding: 20px;
+     background-color: #000;
+     /* Fond noir pour matcher la capture */
+ }
+
+ /* Chaque bloc (sommeil/bien-être) */
+ .goumin {
+     position: relative;
+     flex: 1;
+     border-radius: 20px;
+     overflow: hidden;
+     height: 600px;
+     /* Hauteur ajustable */
+ }
+
+ /* L'image de fond */
+ .promax {
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     display: block;
+ }
+
+ /* Superposition (Overlay) pour le texte */
+ .iphone {
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, transparent 40%);
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     padding-top: 40px;
+     color: white;
+     text-align: center;
+ }
+
+ /* L'icône ronde */
+ .danger {
+     width: 45px;
+     height: 45px;
+     margin-bottom: 15px;
+ }
+
+ /* Le petit texte en haut */
+ .visiter {
+     font-size: 0.75rem;
+     font-weight: 600;
+     letter-spacing: 1.5px;
+     margin-bottom: 10px;
+     opacity: 0.9;
+ }
+
+ /* Le titre principal */
+ .iphone h2 {
+     font-size: 2.2rem;
+     line-height: 1.2;
+     margin: 0;
+     font-weight: 500;
+ }
+
+ /* --- RESPONSIVITÉ --- */
+
+ @media (max-width: 768px) {
+     .belle {
+         flex-direction: column;
+         /* Empiler les blocs sur mobile */
+     }
+
+     .goumin {
+         height: 450px;
+         /* Réduire la hauteur sur mobile */
+     }
+
+     .iphone h2 {
+         font-size: 1.8rem;
+     }
+ }
+
+
+ /* Configuration Générale */
+ .maman {
+     background-color: #1a1a1a;
+     color: white;
+     font-family: 'Arial', sans-serif;
+     padding: 60px 20px;
+     text-align: center;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 40px;
+ }
+
+ /* Textes */
+ .tante {
+     font-size: 0.7rem;
+     letter-spacing: 2px;
+     margin-bottom: 10px;
+     color: #ccc;
+ }
+
+ .soeur {
+     font-size: 2rem;
+     margin: 10px 0 25px 0;
+     font-weight: bold;
+ }
+
+ /* Bouton Acheter */
+ .cousine {
+     display: inline-block;
+     background-color: #b000ff;
+     color: white;
+     padding: 10px 35px;
+     border-radius: 20px;
+     text-decoration: none;
+     font-weight: bold;
+     font-size: 0.9rem;
+     transition: 0.3s;
+ }
+
+ /* Image de la montre */
+ .petit img {
+     max-width: 100%;
+     height: auto;
+     width: 450px;
+     /* Ajustable selon ton image */
+ }
+
+ /* Formulaire et Effet Lumineux */
+ .form-container {
+     width: 100%;
+     max-width: 500px;
+     text-align: left;
+ }
+
+ .input-wrapper {
+     display: flex;
+     background: white;
+     border-radius: 30px;
+     padding: 5px;
+     margin-top: 10px;
+     /* L'effet lumineux bleu-violet demandé */
+     box-shadow: 0 0 15px rgba(176, 0, 255, 0.8), 0 0 5px rgba(0, 200, 255, 0.5);
+     border: 2px solid #b000ff;
+ }
+
+ .neveux-input {
+     flex: 1;
+     border: none;
+     padding: 10px 20px;
+     border-radius: 30px;
+     outline: none;
+     font-size: 0.9rem;
+ }
+
+ .cousine-btn {
+     background-color: #b000ff;
+     color: white;
+     border: none;
+     padding: 10px 25px;
+     border-radius: 25px;
+     cursor: pointer;
+     font-weight: bold;
+     transition: 0.3s;
+ }
+
+ /* Hover : Le bouton devient noir */
+ .cousine-btn:hover {
+     background-color: black;
+ }
+
+ /* Responsivité */
+ @media (max-width: 768px) {
+     .soeur {
+         font-size: 1.5rem;
+     }
+
+     .petit img {
+         width: 300px;
+     }
+
+     .input-wrapper {
+         flex-direction: column;
+         border-radius: 15px;
+     }
+
+     .cousine-btn {
+         border-radius: 15px;
+         margin-top: 5px;
+     }
+ }
+
+ /* Section Principale avec effet de lumière */
+ .riz {
+     background-color: #111111;
+     /* Noir de base */
+     /* Simulation de la lumière bleue/violette sur les côtés */
+     background-image:
+         radial-gradient(circle at 0% 50%, rgba(75, 0, 130, 0.4) 0%, transparent 40%),
+         radial-gradient(circle at 100% 50%, rgba(48, 25, 52, 0.4) 0%, transparent 40%);
+     color: white;
+     padding: 60px 20px;
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ }
+
+ /* Conteneur pour limiter la largeur */
+ .haricot {
+     max-width: 1100px;
+     margin: 0 auto;
+ }
+
+ /* Ligne des réseaux sociaux */
+ .pomme {
+     display: flex;
+     justify-content: center;
+     gap: 30px;
+     margin-bottom: 25px;
+ }
+
+ /* Ligne des liens légaux */
+ .mangue {
+     display: flex;
+     justify-content: center;
+     flex-wrap: wrap;
+     gap: 20px;
+     margin-bottom: 40px;
+ }
+
+ /* Style commun pour tous les liens cliquables */
+ .pomme a,
+ .mangue a {
+     color: #ffffff;
+     text-decoration: none;
+     font-size: 14px;
+     font-weight: 400;
+     transition: opacity 0.3s ease;
+ }
+
+ .pomme a:hover,
+ .mangue a:hover {
+     opacity: 0.7;
+ }
+
+ /* La ligne horizontale de séparation */
+ .avocat {
+     border: 0;
+     border-top: 1px solid rgba(255, 255, 255, 0.8);
+     /* Ligne très fine et claire */
+     margin: 20px 0;
+ }
+
+ /* Section Copyright et Logos */
+ .paskette {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     padding-top: 10px;
+ }
+
+ .paskette .copyright {
+     font-size: 13px;
+ }
+
+ .paskette .copyright a {
+     color: white;
+     text-decoration: underline;
+ }
+
+ /* Alignement des icônes de paiement */
+ .paskette .paiement {
+     display: flex;
+     gap: 12px;
+ }
+
+ .paskette .paiement img {
+     height: 24px;
+     /* Taille fidèle à l'image */
+     object-fit: contain;
+ }
+
+ /* --- RESPONSIVITÉ (Mobile) --- */
+ @media (max-width: 850px) {
+
+     .pomme,
+     .mangue {
+         flex-direction: column;
+         align-items: center;
+         text-align: center;
+         gap: 15px;
+     }
+
+     .paskette {
+         flex-direction: column;
+         gap: 20px;
+         text-align: center;
+     }
+
+     .paskette .paiement {
+         justify-content: center;
+         flex-wrap: wrap;
+     }
+ }
